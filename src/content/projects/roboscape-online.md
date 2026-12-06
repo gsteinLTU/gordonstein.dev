@@ -4,7 +4,7 @@ order: 1
 technologies: TypeScript, Rust, Babylon.js, WebSockets, Docker, AWS
 image: /robot.png
 github: https://github.com/gsteinLTU/roboscapesim-rs
-page: roboscape-online
+link: projects/roboscape-online
 ---
 
 RoboScape Online is a networked educational robotics simulation platform designed for novice programmers.
