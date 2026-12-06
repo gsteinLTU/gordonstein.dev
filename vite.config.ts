@@ -10,6 +10,8 @@ export default defineConfig({
 		mdsvex({
 			extensions: ['.md'],
 			templates: { default: './src/lib/components/ProjectLayout.svelte' },
+			// Card blurbs under src/content are embedded in other pages, not wrapped as pages
+			select_template: (id) => (id.includes('/src/content/') ? false : undefined),
 			// Prefix root-relative links/images (e.g. /foo.png) with the site base path
 			links: { base: { import: 'resolve', from: '$app/paths' } }
 		}),
