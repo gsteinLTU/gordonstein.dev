@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   build:
+    name: Build
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -41,14 +42,15 @@ jobs:
           path: './build'
 
   deploy:
+    name: Deploy
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
     permissions:
-      pages: write
-      id-token: write
+      pages: write # publish the artifact to GitHub Pages
+      id-token: write # lets deploy-pages verify the deployment's origin via OIDC
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
