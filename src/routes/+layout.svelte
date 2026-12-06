@@ -1,5 +1,6 @@
 <script lang="ts">
     import { base } from '$app/paths';
+    import { page } from '$app/state';
     import Links from '$lib/components/sections/Links.svelte';
     import { site } from '$lib/site';
 	import '../app.css';
@@ -8,25 +9,16 @@
 </script>
 
 <svelte:head>
-	<title>{site.title}</title>
 	<link rel="icon" href="{base}/fav.png" />
-
-	<!-- Primary Meta Tags -->
-	<meta name="description" content={site.description} />
 	<meta name="author" content={site.name} />
-
-	<!-- Open Graph / Facebook -->
-	<meta property="og:title" content={site.title} />
-	<meta property="og:description" content={site.description} />
-	<meta property="og:type" content="website" />
-	<meta property="og:url" content={site.url} />
 </svelte:head>
 
 
 
 <div class="md:w-2/3 w-full bg-white rounded-lg shadow-lg p-8 text-center ml-auto mr-auto mt-20">
     <div class="container">
-        <h1 class="text-3xl font-bold"><a href="{base}/">{site.name}</a></h1>
+        <!-- Only the home page has the site name as its h1; other pages have their own -->
+        <svelte:element this={page.url.pathname === '/' ? 'h1' : 'p'} class="text-3xl font-bold"><a href="{base}/">{site.name}</a></svelte:element>
     </div>
     
     <div class="container">

@@ -6,7 +6,11 @@
     import Projects from '$lib/components/sections/Projects.svelte';
     import Demos from '$lib/components/sections/Demos.svelte';
     import LinkButton from '$lib/components/LinkButton.svelte';
+    import Seo from '$lib/components/Seo.svelte';
+    import { site } from '$lib/site';
 </script>
+
+<Seo title={site.title} />
 
 <div class="container mt-4 mb-6">
     <LinkButton href={resume} variant="pill" download="">Download Resume</LinkButton>

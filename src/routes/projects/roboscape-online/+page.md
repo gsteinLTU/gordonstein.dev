@@ -1,5 +1,6 @@
 ---
 title: RoboScape Online
+description: A networked robotics simulation platform for novice programmers, built with Rust, Babylon.js, and the NetsBlox block-based language.
 ---
 
 <script>

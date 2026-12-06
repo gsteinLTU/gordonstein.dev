@@ -8,6 +8,8 @@ export const site = {
     title: `Gordon Stein - ${tagline}`,
     description: `Gordon Stein's personal website. ${tagline}.`,
     url: "https://gordonstein.dev",
+    // Default social preview image (in static/)
+    image: "/og-image.png",
     email: "gordon.h.stein@gmail.com",
     links: {
         linkedin: "https://www.linkedin.com/in/gordon-stein",

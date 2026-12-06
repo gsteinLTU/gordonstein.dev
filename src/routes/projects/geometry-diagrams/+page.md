@@ -1,5 +1,7 @@
 ---
 title: Geometry Diagram Generation
+description: Work in progress.
+draft: true
 ---
 
 Work in progress.

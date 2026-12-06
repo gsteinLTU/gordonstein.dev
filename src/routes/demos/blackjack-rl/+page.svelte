@@ -2,6 +2,8 @@
     import { browser } from "$app/environment";
     import PlayingCard, { type PlayingCardProps } from "$lib/components/demos/blackjack-rl/PlayingCard.svelte";
     import { onDestroy } from "svelte";
+    import Seo from "$lib/components/Seo.svelte";
+    import { site } from "$lib/site";
 
     let playerHand: PlayingCardProps[] = $state([]);
 
@@ -271,7 +273,12 @@
     }
 </script>
 
-<h2>Blackjack RL Demo</h2>
+<Seo
+    title="Blackjack RL Demo - {site.name}"
+    description="A reinforcement learning demo that learns a blackjack strategy with tabular Q-learning, running live in your browser."
+/>
+
+<h1>Blackjack RL Demo</h1>
 
 <div style="margin-bottom: 1em; display: flex; align-items: center; gap: 1em;">
     <label for="interval-slider" style="font-size: 0.98em; color: #555;">Interval between rounds (ms):</label>
@@ -361,7 +368,7 @@
 
 
 <style>
-    h2 {
+    h1 {
         margin-bottom: 10px;
         margin-top: 20px;
         font-family: Arial, sans-serif;

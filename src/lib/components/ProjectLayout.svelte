@@ -1,15 +1,24 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
+    import Seo from "./Seo.svelte";
+    import { site } from "$lib/site";
 
-    // `title` comes from the markdown file's frontmatter
-    let { title, children }: { title?: string; children?: Snippet } = $props();
+    // These come from the markdown file's frontmatter
+    interface Props {
+        title?: string;
+        description?: string;
+        image?: string;
+        // Work in progress: hidden from search engines and the sitemap
+        draft?: boolean;
+        children?: Snippet;
+    }
+
+    let { title, description, image, draft = false, children }: Props = $props();
 </script>
 
-<svelte:head>
-    {#if title}
-        <title>{title} - Gordon Stein</title>
-    {/if}
-</svelte:head>
+{#if title}
+    <Seo title="{title} - {site.name}" {description} {image} noindex={draft} />
+{/if}
 
 <article class="project prose max-w-none text-left">
     {#if title}
