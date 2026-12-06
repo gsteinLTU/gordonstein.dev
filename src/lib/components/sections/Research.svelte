@@ -1,5 +1,6 @@
 <script lang="ts">
     import Section from "../Section.svelte";
+    import { site } from "$lib/site";
 </script>
 
 <Section title="Selected Research">
@@ -12,6 +13,6 @@
     </ul>
 
     <p>
-        Find more of my research on <a href="https://scholar.google.com/citations?user=eZFZqPoAAAAJ" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Google Scholar</a> and my <a href="https://orcid.org/0000-0002-1422-2814" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">ORCID profile</a>.
+        Find more of my research on <a href={site.links.scholar} target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Google Scholar</a> and my <a href={site.links.orcid} target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">ORCID profile</a>.
     </p>
 </Section>
