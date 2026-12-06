@@ -2,6 +2,7 @@
     import { base } from "$app/paths";
     import type { Component } from "svelte";
     import ProjectCard from "../ProjectCard.svelte";
+    import Section from "../Section.svelte";
 
     interface ProjectMeta {
         title: string;
@@ -23,9 +24,7 @@
         .map((m) => ({ ...m.metadata, Body: m.default }))
         .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
 </script>
-<section class="mt-6 text-left">
-    <h2 class="text-2xl font-bold mb-2">Selected Projects</h2>
-
+<Section title="Selected Projects">
     {#each projects as { Body, page, ...project } (project.title)}
         <ProjectCard
             title={project.title}
@@ -37,26 +36,4 @@
             <Body />
         </ProjectCard>
     {/each}
-</section>
-
-
-<style>
-    section {
-        margin-bottom: 2rem;
-    }
-
-    section h2::after {
-        content: '';
-        position: relative;
-        width: 50%;
-        left: -25%;
-        margin: 8px auto 0;
-    }
-
-    section h2::after {
-        content: '';
-        display: block;
-        height: 4px;
-        background: #15305c;
-    }
-</style>
+</Section>

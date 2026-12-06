@@ -1,9 +1,9 @@
 <script>
     import ProjectCard from "../ProjectCard.svelte";
+    import Section from "../Section.svelte";
 </script>
 
-<section class="mt-6 text-left">
-    <h2 class="text-2xl font-bold mb-2">Experiments</h2>
+<Section title="Experiments">
 
     <ProjectCard
         title="PivotSim"
@@ -34,4 +34,4 @@
         clues. Each valid guess that fits every clue so far earns you another hint, narrowing
         the field across capital, population, area, borders, region, and more.
     </ProjectCard>
-</section>
+</Section>
