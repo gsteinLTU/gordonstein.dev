@@ -4,7 +4,7 @@ description: A networked robotics simulation platform for novice programmers, bu
 ---
 
 <script>
-    import LinkButton from '$lib/components/LinkButton.svelte';
+    import LinkButton from '#lib/components/LinkButton.svelte';
 </script>
 
 ![RoboScape Online Screenshot](./lidarroad.webp)

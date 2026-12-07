@@ -1,6 +1,6 @@
 <script lang="ts">
     import { page } from "$app/state";
-    import { site } from "$lib/site";
+    import { site } from "#lib/site.ts";
 
     interface Props {
         title: string;

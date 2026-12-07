@@ -1,6 +1,7 @@
 <script lang="ts">
-    import { base } from "$app/paths";
-    import type { CardModule } from "$lib/cards";
+    import { resolve } from "$app/paths";
+    import type { Path } from "$app/types";
+    import type { CardModule } from "#lib/cards.ts";
     import ProjectCard from "./ProjectCard.svelte";
 
     // The result of an eager import.meta.glob over card markdown files:
@@ -13,8 +14,9 @@
             .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity))
     );
 
+    // Frontmatter links are free-form strings, so they can't be checked against the route types
     const resolveLink = (link?: string) =>
-        !link ? null : /^https?:\/\//.test(link) ? link : `${base}/${link}`;
+        !link ? null : /^https?:\/\//.test(link) ? link : resolve(link as Path);
 </script>
 
 {#each cards as { Body, link, ...card } (card.title)}

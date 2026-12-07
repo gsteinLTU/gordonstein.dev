@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { CardModule } from "$lib/cards";
+    import type { CardModule } from "#lib/cards.ts";
     import CardList from "../CardList.svelte";
     import Section from "../Section.svelte";
 

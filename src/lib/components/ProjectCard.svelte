@@ -1,6 +1,7 @@
 <script lang="ts">
     // A simple card component to wrap project details
-    import { base } from '$app/paths';
+    import { asset } from '$app/paths';
+    import type { AssetPath } from '$app/types';
     import RiGithubFill from '~icons/ri/github-fill';
     
     interface Props {
@@ -38,7 +39,11 @@
     </div>
     {#if image}
         <figure class="mb-4">
-            <img src={(image?.startsWith('/') ? base + image : image)} alt={title} class="w-full h-48 object-cover rounded-md mb-4" />
+            <img
+                src={image?.startsWith('/') ? asset(image.slice(1) as AssetPath) : image}
+                alt={title}
+                class="w-full h-48 object-cover rounded-md mb-4"
+            />
         </figure>
     {/if}
 </article>

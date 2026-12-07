@@ -1,7 +1,7 @@
 <script lang="ts">
     import Section from "../Section.svelte";
     import type { Component } from "svelte";
-    import { site } from "$lib/site";
+    import { site } from "#lib/site.ts";
 
     interface PaperMeta {
         title: string;

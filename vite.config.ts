@@ -1,3 +1,5 @@
+import adapter from '@sveltejs/adapter-static';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
@@ -11,17 +13,26 @@ export default defineConfig({
 			extensions: ['.md'],
 			templates: { default: './src/lib/components/ProjectLayout.svelte' },
 			// Card blurbs under src/content are embedded in other pages, not wrapped as pages
-			select_template: (id) => (id.includes('/src/content/') ? false : undefined),
-			// Prefix root-relative links/images (e.g. /foo.png) with the site base path
-			links: { base: { import: 'resolve', from: '$app/paths' } }
+			select_template: (id) => id.includes('/src/content/') ? false : undefined
 		}),
-		sveltekit(),
-		Icons({compiler: 'svelte'})
+
+		sveltekit({
+			// Consult https://svelte.dev/docs/kit/integrations
+			// for more information about preprocessors
+			extensions: ['.svelte', '.md'],
+			preprocess: vitePreprocess(),
+			// Static adapter configuration for GitHub Pages
+			adapter: adapter({
+				pages: 'build',
+				assets: 'build',
+				fallback: undefined,
+				precompress: false,
+				strict: true
+			})
+		}),
+		Icons({ compiler: 'svelte' })
 	],
 	server: {
 		allowedHosts: ['localhost', '.loca.lt'],
-	},
-	esbuild: {
-		target: 'esnext',
-	},
+	}
 });

@@ -1,7 +1,7 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
     import Seo from "./Seo.svelte";
-    import { site } from "$lib/site";
+    import { site } from "#lib/site.ts";
 
     // These come from the markdown file's frontmatter
     interface Props {

@@ -1,7 +1,7 @@
 <script lang="ts">
     import LinkButton from "../LinkButton.svelte";
     import Section from "../Section.svelte";
-    import { site } from "$lib/site";
+    import { site } from "#lib/site.ts";
 </script>
 
 <Section title="Contact Me">

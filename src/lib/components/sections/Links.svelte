@@ -3,7 +3,7 @@
     import AcademiconsOrcidSquare from '~icons/academicons/orcid-square';
     import RiLinkedinBoxFill from '~icons/ri/linkedin-box-fill';
     import RiGithubFill from '~icons/ri/github-fill';
-    import { site } from '$lib/site';
+    import { site } from '#lib/site.ts';
 </script>
 
 <div class="flex flex-row w-full justify-center items-center space-x-4 mt-3">

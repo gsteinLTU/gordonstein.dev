@@ -1,9 +1,9 @@
 <script lang="ts">
-    import { browser } from "$app/environment";
-    import PlayingCard, { type PlayingCardProps } from "$lib/components/demos/blackjack-rl/PlayingCard.svelte";
+    import { browser } from "$app/env";
+    import PlayingCard, { type PlayingCardProps } from "#lib/components/demos/blackjack-rl/PlayingCard.svelte";
     import { onDestroy } from "svelte";
-    import Seo from "$lib/components/Seo.svelte";
-    import { site } from "$lib/site";
+    import Seo from "#lib/components/Seo.svelte";
+    import { site } from "#lib/site.ts";
 
     let playerHand: PlayingCardProps[] = $state([]);
 
