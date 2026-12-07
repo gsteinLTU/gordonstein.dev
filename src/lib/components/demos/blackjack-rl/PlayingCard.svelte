@@ -18,7 +18,7 @@
         'Spades': '♠'
     };
 
-    const color = (suit === 'Hearts' || suit === 'Diamonds') ? 'red' : 'black';
+    const color = $derived((suit === 'Hearts' || suit === 'Diamonds') ? 'red' : 'black');
 
 </script>
 
