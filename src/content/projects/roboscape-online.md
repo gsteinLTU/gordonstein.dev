@@ -2,7 +2,7 @@
 title: RoboScape Online
 order: 1
 technologies: TypeScript, Rust, Babylon.js, WebSockets, Docker, AWS
-image: /robot.png
+image: /robot.webp
 github: https://github.com/gsteinLTU/roboscapesim-rs
 link: projects/roboscape-online
 ---

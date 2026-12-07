@@ -2,7 +2,7 @@
 title: AI Ethics Educational Game
 order: 4
 technologies: TypeScript, Svelte, Rust, TensorFlow.js, Postgres, AWS
-image: /spot.png
+image: /spot.webp
 github: https://github.com/IDEA-Lab-Vanderbilt-University/cml-narrative/
 ---
 
