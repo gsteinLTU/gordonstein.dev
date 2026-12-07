@@ -15,6 +15,9 @@
     }
 
     let { title, technologies, link = null, linkText = 'Learn More', github = null, image = null, children } : Props = $props();
+
+    // Links to other sites open in a new tab; links within this site don't
+    const externalLink = $derived(!!link && /^https?:\/\//.test(link));
 </script>
 
 <article class="bg-white rounded-lg shadow-lg p-6 mb-6 flex flex-row gap-2">
@@ -33,7 +36,12 @@
         {@render children?.()}
         {#if link}
             <p>
-                <a href={link} class="text-blue-500 hover:underline mt-4 inline-block" target="_blank" rel="noopener noreferrer">{linkText}</a>
+                <a
+                    href={link}
+                    class="text-blue-500 hover:underline mt-4 inline-block"
+                    target={externalLink ? "_blank" : undefined}
+                    rel={externalLink ? "noopener noreferrer" : undefined}
+                >{linkText}</a>
             </p>
         {/if}
     </div>
