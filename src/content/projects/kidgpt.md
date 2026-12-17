@@ -1,6 +1,6 @@
 ---
 title: "kidGPT: Language Models for Young Learners"
-order: 2
+order: 3
 technologies: Python, Torch
 ---
 

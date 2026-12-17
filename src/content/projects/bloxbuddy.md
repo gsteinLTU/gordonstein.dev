@@ -1,6 +1,6 @@
 ---
 title: BloxBuddy - AI Assistant for Block-Based Programming
-order: 5
+order: 6
 technologies: TypeScript, OpenAI API
 ---
 

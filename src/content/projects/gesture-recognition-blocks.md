@@ -1,6 +1,6 @@
 ---
 title: Gesture Recognition Blocks
-order: 6
+order: 7
 technologies: TypeScript, Svelte, TensorFlow.js
 github: https://github.com/clicclab/SensorTimeline/
 ---
